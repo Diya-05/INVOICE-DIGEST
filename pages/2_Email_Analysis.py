@@ -9,9 +9,9 @@ import streamlit as st
 from src.database import (
     DEFAULT_DB_PATH,
     get_emails_with_latest_predictions,
-    init_database,
     save_human_label,
 )
+from src.seed_data import ensure_seeded_database
 from src.email_import import import_emails_from_csv
 from src.lstm_model import LSTMClassifier
 from src.preprocessing import prepare_email_for_model
@@ -32,8 +32,8 @@ st.set_page_config(
 
 # Apply global SaaS design system
 apply_saas_theme()
+ensure_seeded_database()
 render_saas_sidebar(active_page="analysis")
-init_database()
 
 # Header
 render_app_header(

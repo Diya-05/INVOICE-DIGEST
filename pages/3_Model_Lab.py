@@ -8,7 +8,8 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
-from src.database import DEFAULT_DB_PATH, get_db_connection, init_database
+from src.database import DEFAULT_DB_PATH, get_db_connection
+from src.seed_data import ensure_seeded_database
 from src.evaluation import compute_classification_metrics
 from src.finbert_model import FinBERTClassifier, get_finbert_classifier
 from src.lstm_model import LSTMClassifier
@@ -30,8 +31,8 @@ st.set_page_config(
 
 # Apply global SaaS design system
 apply_saas_theme()
+ensure_seeded_database()
 render_saas_sidebar(active_page="models")
-init_database()
 
 # Header
 render_app_header(

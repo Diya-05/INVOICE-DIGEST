@@ -6,7 +6,8 @@ Daily Operational Reporting, Negative Correspondence Flagging, and Multi-Format 
 from datetime import datetime, date
 import pandas as pd
 import streamlit as st
-from src.database import DEFAULT_DB_PATH, get_db_connection, init_database
+from src.database import DEFAULT_DB_PATH, get_db_connection
+from src.seed_data import ensure_seeded_database
 from src.report_generator import export_digest_to_csv, generate_daily_digest
 from src.ui_theme import (
     apply_saas_theme,
@@ -24,8 +25,8 @@ st.set_page_config(
 
 # Apply global SaaS design system
 apply_saas_theme()
+ensure_seeded_database()
 render_saas_sidebar(active_page="digest")
-init_database()
 
 # Header
 render_app_header(

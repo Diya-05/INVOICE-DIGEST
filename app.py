@@ -4,7 +4,8 @@ Modern B2B SaaS Financial Email Sentiment Intelligence Platform
 """
 
 import streamlit as st
-from src.database import get_dashboard_kpis, init_database
+from src.database import get_dashboard_kpis
+from src.seed_data import ensure_seeded_database
 from src.ui_theme import (
     apply_saas_theme,
     render_app_header,
@@ -23,7 +24,7 @@ st.set_page_config(
 
 # Apply global SaaS design system
 apply_saas_theme()
-init_database()
+ensure_seeded_database()
 render_saas_sidebar(active_page="overview")
 
 # App Header
